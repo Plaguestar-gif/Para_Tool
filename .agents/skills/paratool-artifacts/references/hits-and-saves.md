@@ -33,3 +33,11 @@ data "OnApplyFunctors" "IF(not SavingThrow(Ability.Constitution,ManeuverSaveDC()
 **Проверить.** Смена подписи в журнале может происходить при одной точке вызова. Конкретное правило выбора подписи, атрибуция источника при смене контекста, число фактических бросков, влияние повторного наложения и другие подписчики движка требуют теста. Разворачивайте бросок в журнале и сверяйте цель, число результатов, КС и имя при успехе, провале, продлении и срабатывании особого эффекта.
 
 Источники: [CommonConditions.khn](../../../../ParaTool.Core/Resources/Schema/CommonConditions.khn), [сигнатура SavingThrow](../../../../ParaTool.Core/Resources/Schema/Khn.HardcodedConditions.lua), [ванильные состояния](../../../../ParaTool.Core/Resources/Vanilla/Vanilla_Statuses.txt), [ванильные пассивки](../../../../ParaTool.Core/Resources/Vanilla/Vanilla_Passives.txt).
+
+## Результат броска для других пассивок
+
+**Игра.** Шаблон именованного посредника повторно подтверждён на другом предмете: видимый бросок сохранился и лишних реакций проверенной экипировки не наблюдалось. Отдельный слушатель результата в OnAttack при этом может не сработать даже при видимом успешном броске.
+
+**Код.** `IsSavingThrow()` проверяет текст текущего SpellRoll, условий функторов или флаг `DamageFlags.SavingThrow`. `IsLastConditionRollSuccess(ConditionRollType.ConditionSavingThrow)` читает последний бросок из `context.HitDescription` текущего события, сравнивает Total с Difficulty и возвращает false при ошибке чтения. Ванильные `MAG_Psychic_MentalFatigue_Ring_Passive` и `MAG_Psychic_MentalFatigue_Cape_Passive` показывают использование этих данных в OnAttack и OnAttacked. `OnPostRoll` относится к InterruptData и читает другой контекст. В списке StatsFunctorContext нет универсального OnSavingThrow.
+
+**Проверить.** Запись в журнале и локальный ConditionResult не доказывают доступность броска другому слушателю. Если слушатель молчит, отдельно проверить факт доставки его события, источник и цель, наличие результата и распознавание испытания. Для контроля сравнить исходный SpellRoll, манёвр с броском в SpellSuccess и статус с OnApplyRoll. Переход на OnDamage также требует контрольного испытания без урона. Внешний нативный код SavingThrow не входит в этот снимок.

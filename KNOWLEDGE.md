@@ -9,6 +9,7 @@
 | Попадание, фактически нанесённый урон, видимый спасбросок и динамическая КС | [Попадания и испытания](.agents/skills/paratool-artifacts/references/hits-and-saves.md) |
 | Свободные руки, слоты оружия, щиты и пересчёт бустов | [Занятость рук](.agents/skills/paratool-artifacts/references/empty-hands.md) |
 | Где искать первоначальное и повторное испытания в ванильных Stats | [Ванильные периодические испытания](.agents/skills/paratool-artifacts/references/vanilla-periodic-checks.md) |
+| Событийные пассивки экипировки при Wild Shape | [Пассивки в звериной форме](.agents/skills/paratool-artifacts/references/wild-shape-passives.md) |
 | Ауры, боевые условия, радиус и периодические испытания | [Боевые ауры](.agents/skills/paratool-artifacts/references/combat-auras.md) |
 | Регистрация испытаний через BG3SE и архив исследования | [Наблюдение за испытаниями · PAUSED](.agents/skills/paratool-artifacts/references/save-observation.md) |
 | Длительность, порог, детонация и отдельные события урона | [Длительность и урон](.agents/skills/paratool-artifacts/references/duration-and-damage.md) |

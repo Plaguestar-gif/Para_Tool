@@ -14,6 +14,7 @@ Read the repository `AGENTS.md` and [KNOWLEDGE.md](../../../KNOWLEDGE.md) first.
 | Melee hit filters, damage type, dynamic DC, visible saving throw | [Hits and saves](references/hits-and-saves.md) |
 | Empty hands, equipment sets, shields, boost recalculation | [Equipment slots and empty hands](references/empty-hands.md) |
 | Duration accumulation, threshold, detonation, damage bonuses | [Duration and damage](references/duration-and-damage.md) |
+| Equipment event passives in Wild Shape | [Wild Shape passives](references/wild-shape-passives.md) |
 | Aura lifecycle, combat checks, radius, periodic saves | [Combat auras](references/combat-auras.md) |
 | Read-only BG3SE save observation, paused research | [Save observation](references/save-observation.md) |
 | Original names and lore in each available language, LSTag, damage text | [Localization](references/localization.md) |

@@ -7,6 +7,7 @@
 | Открыть, создать, сохранить, скомпилировать или продвинуть в финал `.art` | [Работа с файлами](.agents/skills/paratool-artifacts/references/artifact-workflow.md) |
 | Игровое или скрытое состояние, взаимодействие с экипировкой | [Состояния и события](.agents/skills/paratool-artifacts/references/statuses-and-events.md) |
 | Попадание, фактически нанесённый урон, видимый спасбросок и динамическая КС | [Попадания и испытания](.agents/skills/paratool-artifacts/references/hits-and-saves.md) |
+| Где искать первоначальное и повторное испытания в ванильных Stats | [Ванильные периодические испытания](.agents/skills/paratool-artifacts/references/vanilla-periodic-checks.md) |
 | Длительность, порог, детонация и отдельные события урона | [Длительность и урон](.agents/skills/paratool-artifacts/references/duration-and-damage.md) |
 | Имена EN/RU, интерактивные подсказки и параметры урона | [Локализация](.agents/skills/paratool-artifacts/references/localization.md) |
 | Проверить, почему прежний подход не подошёл | [Ограничения и неудачные подходы](.agents/skills/paratool-artifacts/references/pitfalls.md) |

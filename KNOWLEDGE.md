@@ -7,6 +7,7 @@
 | Открыть, создать, сохранить, скомпилировать или продвинуть в финал `.art` | [Работа с файлами](.agents/skills/paratool-artifacts/references/artifact-workflow.md) |
 | Игровое или скрытое состояние, взаимодействие с экипировкой | [Состояния и события](.agents/skills/paratool-artifacts/references/statuses-and-events.md) |
 | Попадание, фактически нанесённый урон, видимый спасбросок и динамическая КС | [Попадания и испытания](.agents/skills/paratool-artifacts/references/hits-and-saves.md) |
+| Свободные руки, слоты оружия, щиты и пересчёт бустов | [Занятость рук](.agents/skills/paratool-artifacts/references/empty-hands.md) |
 | Где искать первоначальное и повторное испытания в ванильных Stats | [Ванильные периодические испытания](.agents/skills/paratool-artifacts/references/vanilla-periodic-checks.md) |
 | Ауры, боевые условия, радиус и периодические испытания | [Боевые ауры](.agents/skills/paratool-artifacts/references/combat-auras.md) |
 | Регистрация испытаний через BG3SE и архив исследования | [Наблюдение за испытаниями · PAUSED](.agents/skills/paratool-artifacts/references/save-observation.md) |

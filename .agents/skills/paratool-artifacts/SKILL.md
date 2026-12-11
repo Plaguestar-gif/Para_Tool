@@ -12,6 +12,7 @@ Read the repository `AGENTS.md` and [KNOWLEDGE.md](../../../KNOWLEDGE.md) first.
 | Import, author, compile, compare, or publish an artifact | [Artifact workflow](references/artifact-workflow.md) |
 | Gameplay status, hidden status, groups, equipment triggers | [Statuses and events](references/statuses-and-events.md) |
 | Melee hit filters, damage type, dynamic DC, visible saving throw | [Hits and saves](references/hits-and-saves.md) |
+| Empty hands, equipment sets, shields, boost recalculation | [Equipment slots and empty hands](references/empty-hands.md) |
 | Duration accumulation, threshold, detonation, damage bonuses | [Duration and damage](references/duration-and-damage.md) |
 | Aura lifecycle, combat checks, radius, periodic saves | [Combat auras](references/combat-auras.md) |
 | Read-only BG3SE save observation, paused research | [Save observation](references/save-observation.md) |

@@ -1,0 +1,35 @@
+# Оружейные попадания и испытания
+
+## Фильтр фактически нанесённого урона
+
+**Код.** В [CommonConditions.khn](../../../../ParaTool.Core/Resources/Schema/CommonConditions.khn) `IsHit()` проверяет `DamageFlags.Hit`. `IsMeleeWeaponAttack()` проверяет тип оружейной атаки ближнего боя, включая дополнительную руку. Он не охватывает безоружные и заклинательные атаки. `HasDamageDoneForType(DamageType.X)` проверяет `context.HitDescription.GetDamageDoneForType(X) > 0`. Сокращения `IsDamageTypeSlashing()`, `IsDamageTypeBludgeoning()` и `IsDamageTypePiercing()` в этой схеме также проверяют положительный фактический урон.
+
+```text
+data "StatsFunctorContext" "OnDamage"
+data "Conditions" "Character(context.Target) and IsHit() and IsMeleeWeaponAttack() and HasDamageDoneForType(DamageType.Piercing)"
+data "StatsFunctors" "ApplyStatus(EXAMPLE_SAVE_RELAY,100,0)"
+```
+
+Выбирайте тип урона и цель по заданию. Если нужен враждебный персонаж, проверьте `Enemy()` и его модель контекста. Если нужно конкретное оружие, смотрите `AttackedWithPassiveSourceWeapon()` и ванильный `MAG_BG_OfAges_Flail_Passive`. Для проверки состава фактического урона не используйте только исходный тип оружия. Смешанный урон может удовлетворять нескольким фильтрам, если присутствуют положительные компоненты каждого типа. Отдельно проверьте промах, дальнюю атаку, подходящую атаку и вторичный урон. Один вызов в Stats сам по себе не доказывает ровно одно событие OnDamage.
+
+## Именованный посредник для видимого испытания
+
+**Игра.** Подтверждён шаблон, в котором подходящее событие применяет именованный скрытый статус, а его `OnApplyFunctors` вызывает видимое испытание. **Код.** По `ManeuverSaveDC()` КС равна `8 + context.Source.ProficiencyBonus + max(GetModifier(context.Source.Strength), GetModifier(context.Source.Dexterity))`. Пятый аргумент `SavingThrow` позволяет явно указать участника броска. У функции КС нет требования о классе в исходном выражении. В новом контексте проверьте, чьи характеристики получил `context.Source`.
+
+Шаблон полей локальной карточки посредника со своим именем, Duration 0 при применении и пустыми группами. `EXAMPLE_CONDITION` должен быть определённым локальным или проверенным внешним статусом.
+
+```text
+data "StatusType" "BOOST"
+data "StackId" "EXAMPLE_SAVE_RELAY"
+data "StackType" "Overwrite"
+data "StatusPropertyFlags" "DisableOverhead;DisableCombatlog;DisablePortraitIndicator"
+data "OnApplyFunctors" "IF(not SavingThrow(Ability.Constitution,ManeuverSaveDC(),false,false,context.Target)):ApplyStatus(EXAMPLE_CONDITION,100,1)"
+```
+
+Задайте `DisplayName` на EN/RU с именем пассивки и собственным handle. Разместите определение `EXAMPLE_SAVE_RELAY` в том же артефакте. Оставьте выход для успешного броска пустым, если эффект предусмотрен только на провал. Если особая ветка задумана без испытания, проверяйте её до вызова посредника. Используйте один вызов в одной точке нужной ветки.
+
+Ванильные `MAG_SHA_SELUNE_BLESSING_MOONMOTE_ENEMY_FIRST_APPLY` и `MAG_LATHANDERS_LIGHT_BLIND_AURA_TARGET_FIRST_APPLY` сочетают OnApplyFunctors, имя прямо или через наследование и скрывающие флаги. Динамическая КС показана в ванильных записях боевых манёвров, таких как `Target_DisarmingAttack`; их заклинательная цепочка отличается от пассивки OnDamage.
+
+**Проверить.** Смена подписи в журнале может происходить при одной точке вызова. Конкретное правило выбора подписи, атрибуция источника при смене контекста, число фактических бросков, влияние повторного наложения и другие подписчики движка требуют теста. Разворачивайте бросок в журнале и сверяйте цель, число результатов, КС и имя при успехе, провале, продлении и срабатывании особого эффекта.
+
+Источники: [CommonConditions.khn](../../../../ParaTool.Core/Resources/Schema/CommonConditions.khn), [сигнатура SavingThrow](../../../../ParaTool.Core/Resources/Schema/Khn.HardcodedConditions.lua), [ванильные состояния](../../../../ParaTool.Core/Resources/Vanilla/Vanilla_Statuses.txt), [ванильные пассивки](../../../../ParaTool.Core/Resources/Vanilla/Vanilla_Passives.txt).

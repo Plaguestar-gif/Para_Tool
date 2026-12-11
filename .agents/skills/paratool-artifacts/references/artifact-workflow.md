@@ -1,0 +1,33 @@
+# Работа с файлами .art
+
+## Создание и исследование
+
+1. Зафиксируйте версию исходного ParaTool и используемый снимок BG3/AMP. Получите подтверждённый исходный `.art`. Запишите хеш входа и откройте его штатным `ArtifactStore.Load(id)` или `LoadAll()`. У отдельного помощника задайте `PARATOOL_STORAGE_DIR` на временный каталог с подкаталогом `Artifacts`. Оригинал и выход держите в разных хранилищах.
+2. Для ревизии сохраните `ArtifactId`, `StatId`, `TemplateUuid`, `ParentTemplateUuid`, настройки лута и `PatchEnabled` из рабочей основы, если задание их не меняет. Для самостоятельной копии выделите собственные ID и проверьте наследование от известного предмета. Альтернативы с общим ID импортируйте по одной. Отдельно проверьте `AddToLoot` и фактический канал получения.
+3. В Constructor отредактируйте нужные карточки. Для временного помощника используйте `ArtifactDefinition`, `StatusCloner.CreateBlank`, `ArtifactStore` и `ArtifactCompiler` из исходной версии. `UsingBase` наследует поля, а `EditOriginal` может затронуть все места применения. Проверьте разрешённое наследование, явные пустые поля в экспорте и пересылку локальных ссылок. Донор читайте и компилируйте без сохранения.
+4. Проверьте внешний родительский StatId, шаблон, ванильные статусы и локальные ссылки по точным данным. Если доступных записей не хватает, запишите конкретные отсутствующие ID и необходимый формат из источника. Предупреждения компилятора покрывают только часть ссылок.
+
+## Сохранение и проверка
+
+**Код.** [ArtifactStore.cs](../../../../ParaTool.Core/Artifacts/ArtifactStore.cs) записывает штатный зашифрованный формат и обновляет `ModifiedAt`. [ArtifactCompiler.cs](../../../../ParaTool.Core/Artifacts/ArtifactCompiler.cs) нормализует модель по мере компиляции и выдаёт Stats, локализацию, данные шаблона и предупреждения. Сравнивайте чтение с состоянием непосредственно после Save. Для сравнительных компиляций загружайте модель заново.
+
+Шаблон действий во временном помощнике на C# (переменные `draft`, `resolver` и `outDir` задаются по задаче):
+
+```csharp
+Environment.SetEnvironmentVariable("PARATOOL_STORAGE_DIR", Path.GetFullPath(outDir));
+ArtifactStore.Save(draft);
+var loaded = ArtifactStore.Load(draft.ArtifactId)
+    ?? throw new InvalidOperationException("Saved .art did not reload");
+// Compare loaded model to the saved draft before calling Compile.
+var first = ArtifactCompiler.Compile(loaded, resolver: resolver);
+var fresh = ArtifactStore.Load(draft.ArtifactId)
+    ?? throw new InvalidOperationException("Saved .art did not reload");
+var second = ArtifactCompiler.Compile(fresh, resolver: resolver);
+// Compare generated Stats, localization, template, icons and warnings.
+```
+
+- Сравните полную модель после Load с сохранённой моделью, прежнюю и новую модель с учётом `ModifiedAt`, а затем точный дифф Stats и локализации. Если добавлялись записи, проверьте их ссылки, новые handles и отсутствие неожиданных правок исходных свойств.
+- Две компиляции со свежими загрузками должны совпадать. Обоснуйте каждое предупреждение. Сверьте исходный хеш и SHA-256 опубликованного файла. В отчёте перечислите отдельно статическую валидацию и игровой тест. Для игры фиксируйте версию, ветки и наблюдателя по имеющимся данным.
+- Для продвижения уже испытанной версии в финал скопируйте исходные байты или переиспользуйте один Git blob. Сверьте SHA-256 обоих путей. Сохраните прежний финал в истории или в архивной папке. Такой перенос не требует нового вызова `Save`.
+
+Источники: [ArtifactDefinition.cs](../../../../ParaTool.Core/Artifacts/ArtifactDefinition.cs), [StatusCloner.cs](../../../../ParaTool.Core/Artifacts/StatusCloner.cs), [пакетирование](../../../../ParaTool.Core/Patching/AmpPatcher.cs). Шаблон не предполагает хранение вспомогательного кода в upstream.

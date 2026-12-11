@@ -1,13 +1,16 @@
-# ParaTool artifact research notes
+# База знаний ParaTool
 
-These are working notes from earlier experiments, not a verified specification of the current checkout. Recheck each claim against the target ParaTool version (previous work used 0.7.13) and AMP/game data.
+Рабочая версия — оригинальный ParaTool 0.7.13. Это индекс для выборочной загрузки. Начните со [сценария работы с артефактами](.agents/skills/paratool-artifacts/SKILL.md), затем откройте только нужные разделы. При другой версии ParaTool, смене данных BG3/AMP или контекста события проверяйте изменившуюся предпосылку.
 
-- Constructor workflow includes artifact editing and separate spell, passive and status definitions. Earlier work used `.art` files and observed adjacent `.hist` history files.
-- Earlier experiments treated `.art` as an encrypted container. Use the original reader/writer and preserve its structure; verify round-trip compatibility before delivery.
-- Earlier experiments indicated separate `passives` and `statuses` collections. An `ApplyStatus` reference needs a matching definition in the artifact or an existing game/mod definition.
-- Investigate `StatusCloner.CreateBlank()` as a possible supported path to custom statuses. Prior examples used BOOST, `AC(-2)`, `statusGroups`, `stackId`, and `stackType`; confirm valid values and stacking behavior in source and game data.
-- For OnDamage passives, do not add `Self(context.Source)` without evidence. Prior research suggested vanilla patterns using `Character() and Enemy()`; verify ownership, context and target semantics against actual examples.
-- For custom spells, verify action costs, targeting, projectile count, radius, localization, icons, and all referenced definitions. Do not assume a multi-target mechanic exists merely because a field is editable.
-- Keep game validation separate from schema/serialization checks. No game or AMP integration test is established by the earlier cloud setup report: it reported 515 passing tests and 7 skipped due to missing data, and GUI startup only.
+| Задача | Справочник |
+| --- | --- |
+| Открыть, создать, сохранить, скомпилировать или продвинуть в финал `.art` | [Работа с файлами](.agents/skills/paratool-artifacts/references/artifact-workflow.md) |
+| Игровое или скрытое состояние, взаимодействие с экипировкой | [Состояния и события](.agents/skills/paratool-artifacts/references/statuses-and-events.md) |
+| Попадание, фактически нанесённый урон, видимый спасбросок и динамическая КС | [Попадания и испытания](.agents/skills/paratool-artifacts/references/hits-and-saves.md) |
+| Длительность, порог, детонация и отдельные события урона | [Длительность и урон](.agents/skills/paratool-artifacts/references/duration-and-damage.md) |
+| Имена EN/RU, интерактивные подсказки и параметры урона | [Локализация](.agents/skills/paratool-artifacts/references/localization.md) |
+| Проверить, почему прежний подход не подошёл | [Ограничения и неудачные подходы](.agents/skills/paratool-artifacts/references/pitfalls.md) |
 
-Do not store private artifact designs or copyrighted game/mod assets in this public repository. Record new findings only with source paths/version and validation status.
+**Игра** — наблюдение из подтверждённого прогона BG3. **Код** — вывод из исходника, схемы или сгенерированных Stats. **Проверить** — гипотеза либо перенос поведения в новый контекст. Эти пометки относятся к утверждениям, а примеры с `EXAMPLE_*` иллюстрируют шаблон, требующий адаптации.
+
+В [SESSION.md](SESSION.md) хранится краткий публичный журнал. В закрытом хранилище остаются игровые отчёты, исходные артефакты, экспорты и история отдельных предметов. После задачи добавляйте новые сведения в соответствующий справочник с источником и уровнем подтверждения. Действующие знания перечитывайте выборочно.

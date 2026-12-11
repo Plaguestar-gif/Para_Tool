@@ -31,3 +31,11 @@ var second = ArtifactCompiler.Compile(fresh, resolver: resolver);
 - Для продвижения уже испытанной версии в финал скопируйте исходные байты или переиспользуйте один Git blob. Сверьте SHA-256 обоих путей. Сохраните прежний финал в истории или в архивной папке. Такой перенос не требует нового вызова `Save`.
 
 Источники: [ArtifactDefinition.cs](../../../../ParaTool.Core/Artifacts/ArtifactDefinition.cs), [StatusCloner.cs](../../../../ParaTool.Core/Artifacts/StatusCloner.cs), [пакетирование](../../../../ParaTool.Core/Patching/AmpPatcher.cs). Шаблон не предполагает хранение вспомогательного кода в upstream.
+
+## Многопозиционные заклинания Target
+
+**Код.** Ванильные `Target_AnimateDead_Ghoul_6` и `Target_AnimateDead_FlyingGhoul_6` задают `AmountOfTargets` и вызывают `GROUND:Summon`. `Target_CursedTome_WakeTheDead` содержит пример с проверкой `CanStand` без требования трупа. В записях ИИ отдельно встречаются `AreaRadius` и `MaximumTargets`. При переносе сравнивайте унаследованные `TargetConditions`, `SpellFlags`, `SpellProperties` и все аргументы `Summon`.
+
+В ParaTool 0.7.13 `SpellDefinition.ExtraData["AmountOfTargets"]` переживает Save/Load и выводится в SpellData. `Requirements`, `Cooldown` и `UseCosts` доступны как отдельные поля. У локальной копии проверьте отдельное имя Stats и фактический `UnlockSpell` в выводе. [Ванильные заклинания](../../../../ParaTool.Core/Resources/Vanilla/Vanilla_Spells.txt) · [Модель карточки](../../../../ParaTool.Core/Artifacts/ArtifactDefinition.cs) · [Компилятор](../../../../ParaTool.Core/Artifacts/ArtifactCompiler.cs)
+
+**Проверить.** Для нового существа подтвердите выбор указанного числа позиций, эффекты в каждой точке, возможность одновременного существования призывов с одним UUID и поведение `StackId` при повторном призыве. Вариант `Target_Flock_Raven` показывает раздельные ключи стека в отдельных событиях каста. Его перенос требует проверки событий анимации и назначения функторов позициям.

@@ -4,7 +4,7 @@
 
 | Задача | Справочник |
 | --- | --- |
-| Открыть, создать, сохранить, скомпилировать или продвинуть в финал `.art` | [Работа с файлами](.agents/skills/paratool-artifacts/references/artifact-workflow.md) |
+| Открыть, сохранить или скомпилировать `.art`, проверить многопозиционный призыв | [Работа с файлами](.agents/skills/paratool-artifacts/references/artifact-workflow.md) |
 | Игровое или скрытое состояние, взаимодействие с экипировкой | [Состояния и события](.agents/skills/paratool-artifacts/references/statuses-and-events.md) |
 | Попадание, фактически нанесённый урон, видимый спасбросок и динамическая КС | [Попадания и испытания](.agents/skills/paratool-artifacts/references/hits-and-saves.md) |
 | Свободные руки, слоты оружия, щиты и пересчёт бустов | [Занятость рук](.agents/skills/paratool-artifacts/references/empty-hands.md) |

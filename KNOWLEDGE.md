@@ -10,7 +10,7 @@
 | Свободные руки, слоты оружия, щиты и пересчёт бустов | [Занятость рук](.agents/skills/paratool-artifacts/references/empty-hands.md) |
 | Где искать первоначальное и повторное испытания в ванильных Stats | [Ванильные периодические испытания](.agents/skills/paratool-artifacts/references/vanilla-periodic-checks.md) |
 | Событийные пассивки экипировки при Wild Shape, подтверждённый в BG3 шаблон и границы проверки | [Пассивки в звериной форме](.agents/skills/paratool-artifacts/references/wild-shape-passives.md) |
-| Ауры, боевые условия, радиус и периодические испытания | [Боевые ауры](.agents/skills/paratool-artifacts/references/combat-auras.md) |
+| Ауры, передача пассивок своим призывам, радиус и периодические испытания | [Боевые ауры](.agents/skills/paratool-artifacts/references/combat-auras.md) |
 | Регистрация испытаний через BG3SE и архив исследования | [Наблюдение за испытаниями · PAUSED](.agents/skills/paratool-artifacts/references/save-observation.md) |
 | Длительность, порог, детонация и отдельные события урона | [Длительность и урон](.agents/skills/paratool-artifacts/references/duration-and-damage.md) |
 | Имена EN/RU, интерактивные подсказки и параметры урона | [Локализация](.agents/skills/paratool-artifacts/references/localization.md) |

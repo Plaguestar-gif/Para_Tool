@@ -5,6 +5,7 @@
 | Задача | Справочник |
 | --- | --- |
 | Поиск донора, ручной ID, using, Honour, оригинал и копия, события анимации | [Ванильные способности](.agents/skills/paratool-artifacts/references/spell-donors.md) |
+| Как хват и второе оружие связаны с анимацией, где задать альтернативу | [Анимации и экипировка](.agents/skills/paratool-artifacts/references/spell-donors.md#выбор-анимации-при-смене-оружия) |
 | Ступени, заморозка длительности, временная выдача, Неудержимость | [Заряды и счётчики](.agents/skills/paratool-artifacts/references/charges-and-counters.md) |
 | Реакции, легендарные действия, изменение броска | [Прерывания](.agents/skills/paratool-artifacts/references/interrupts.md) |
 | Выбрать ванильный пример, проверить ограничения и источник | [Библиотека доноров · Орин и Убийца](.agents/skills/paratool-artifacts/references/orin-donors.md) |

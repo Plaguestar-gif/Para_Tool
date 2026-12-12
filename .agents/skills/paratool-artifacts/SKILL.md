@@ -9,6 +9,9 @@ Read the repository `AGENTS.md` and [KNOWLEDGE.md](../../../KNOWLEDGE.md) first.
 
 | Need | Open |
 | --- | --- |
+| Multiple projectiles, repeated targets, cone area | [Projectile selection and Zone geometry](references/projectiles-and-zones.md) |
+| Item templates, light, extra visual layers | [Object scaling and persistent VFX](references/object-vfx.md) |
+| Incoming attacks, attacker identification, event loops | [OnDamaged, SWAP and summoned ability transfer](references/reactive-spells.md) |
 | Vanilla ID, Honour overrides, original and clone, animation events | [Spell donors](references/spell-donors.md) |
 | Stages, frozen duration, temporary unlocks, Unstoppable | [Charges and counters](references/charges-and-counters.md) |
 | Legendary actions, reactions, OnPostRoll | [Interrupts](references/interrupts.md) |

@@ -15,6 +15,9 @@
 
 | Задача | Справочник |
 | --- | --- |
+| Повторный выбор, броски снарядов и геометрия конуса | [Открыть](.agents/skills/paratool-artifacts/references/projectiles-and-zones.md) |
+| Границы области, размер объекта и постоянные эффекты | [Открыть](.agents/skills/paratool-artifacts/references/object-vfx.md) |
+| Ответ на входящий урон, роли, дубли и перенос атак призывов | [Открыть](.agents/skills/paratool-artifacts/references/reactive-spells.md) |
 | Поиск донора, ручной ID, using, Honour, оригинал и копия, события анимации | [Ванильные способности](.agents/skills/paratool-artifacts/references/spell-donors.md) |
 | Как хват и второе оружие связаны с анимацией, где задать альтернативу | [Выбор анимации Орин и Саревока · PAUSED](.agents/skills/paratool-artifacts/references/spell-donors.md#выбор-анимации-при-смене-оружия) |
 | Ступени, заморозка длительности, временная выдача, Неудержимость | [Заряды и счётчики](.agents/skills/paratool-artifacts/references/charges-and-counters.md) |

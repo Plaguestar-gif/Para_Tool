@@ -13,6 +13,7 @@ Read the repository `AGENTS.md` and [KNOWLEDGE.md](../../../KNOWLEDGE.md) first.
 | Item templates, light, extra visual layers | [Object scaling and persistent VFX](references/object-vfx.md) |
 | BG3SE Lua add-on, mod order reset, LSPK v18, meta.lsx | [Verified packaging template](references/bg3se-packaging.md) |
 | BG3SE, verified standalone client visual and cleanup | [Client VFX](references/bg3se-client-vfx.md) |
+| BG3SE, terrain projection, radius, private decal and material checks | [Ground indicators](references/bg3se-projection.md) |
 | BG3SE, active effect instance, scale and client diagnostics | [Runtime extension](references/runtime-extension.md) |
 | Incoming attacks, attacker identification, event loops | [OnDamaged, SWAP and summoned ability transfer](references/reactive-spells.md) |
 | Vanilla ID, Honour overrides, original and clone, animation events | [Spell donors](references/spell-donors.md) |

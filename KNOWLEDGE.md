@@ -81,4 +81,8 @@
 - [Проекция на землю](.agents/skills/paratool-artifacts/references/bg3se-projection.md). Одновременный индикатор и пересоздание при переносе поля проверены. На одном ресурсе изменение внешнего вектора и границ не изменило видимый диаметр. Другой ресурс дал больший круг, следующий рельефу.
 - [Выбор и восстановление живого слоя](.agents/skills/paratool-artifacts/references/runtime-extension.md). Защита отдельного экземпляра, длительное сопровождение и доступ к частному материалу требуют игровой проверки. Стенд не подтверждает изображение.
 
-**PTRE · PAUSED — awaiting 1.0.7 playtest results** · [Карта доказательств для VFX Scale, Spawn и Radius](.agents/skills/paratool-artifacts/references/runtime-extension.md#ptre-107).
+## PTRE 1.0.7 · завершение исследования
+
+**RESEARCH CLOSED — Experimental reference implementation for spell-specific VFX extensions.**
+
+[Руководство по специализированным VFX](.agents/skills/paratool-artifacts/references/spell-vfx-guide.md) · [Карта доказательств для VFX Scale, Spawn и Radius](.agents/skills/paratool-artifacts/references/runtime-extension.md#ptre-107).

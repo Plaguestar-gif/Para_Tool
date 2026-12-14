@@ -379,3 +379,9 @@ After each task, Codex should append a dated entry with task, findings, source p
 **PAUSED — awaiting 1.0.7 playtest results**
 
 Следующее действие после получения наблюдений и журналов игрока — сопоставить их с [уровнями подтверждения](.agents/skills/paratool-artifacts/references/runtime-extension.md#ptre-107). Последняя игровая серия относится к 1.0.6. Сборка, исходники и порядок проверки закреплены в закрытом рабочем пространстве. При постановке на паузу изменена только документация.
+
+## 14 декабря 2026 · закрытие PTRE 1.0.7
+
+**RESEARCH CLOSED — Experimental reference implementation for spell-specific VFX extensions.**
+
+Предыдущая пауза завершена. Сверены накопительные журналы, наблюдения и финальные исходники. [Руководство по специализированным VFX](.agents/skills/paratool-artifacts/references/spell-vfx-guide.md) связывает выбор метода с границами его применимости. [Карта доказательств](.agents/skills/paratool-artifacts/references/runtime-extension.md#ptre-107) разделяет результаты для оригинала, частной копии и проекции. Исследование завершено на экспериментальной реализации для адаптации под конкретные эффекты. В закрытом архиве сохранены история сборок и сопоставление событий. Код и пакеты не менялись.

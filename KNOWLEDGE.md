@@ -80,3 +80,5 @@
 - [Проверенные результаты](.agents/skills/paratool-artifacts/references/bg3se-client-vfx.md). На трёхсекундном интервале редкая коррекция после сброса сохранила видимый результат. На отдельной клиентской копии скалярное изменение групп компонентов удерживалось, векторный множитель сбрасывался. В отдельном опыте наблюдался эффект сочетания FXScale, локального UseScaleOverride и UpdateMultiEffect.
 - [Проекция на землю](.agents/skills/paratool-artifacts/references/bg3se-projection.md). Одновременный индикатор и пересоздание при переносе поля проверены. На одном ресурсе изменение внешнего вектора и границ не изменило видимый диаметр. Другой ресурс дал больший круг, следующий рельефу.
 - [Выбор и восстановление живого слоя](.agents/skills/paratool-artifacts/references/runtime-extension.md). Защита отдельного экземпляра, длительное сопровождение и доступ к частному материалу требуют игровой проверки. Стенд не подтверждает изображение.
+
+**PTRE · PAUSED — awaiting 1.0.7 playtest results** · [Карта доказательств для VFX Scale, Spawn и Radius](.agents/skills/paratool-artifacts/references/runtime-extension.md#ptre-107).
